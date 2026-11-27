@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-27",
+  "note": "Bytes of code per language, as GitHub's linguist measures them (the repo languages API). Ten projects pushed in 2026: nine public repos (re-measurable with tools/languages.py) plus the private portfolio (Next.js), measured locally with the same method and kept fixed here. Shell and Svelte are folded into 'Other' in the graphic.",
+  "public": {
+    "reveal": {
+      "JavaScript": 652669,
+      "HTML": 221264,
+      "CSS": 17218
+    },
+    "custom-fonts-generator": {
+      "JavaScript": 102649,
+      "HTML": 12591,
+      "Python": 2074
+    },
+    "ai-skills": {
+      "HTML": 154452,
+      "JavaScript": 63287,
+      "CSS": 24542
+    },
+    "ragebait": {
+      "JavaScript": 479691,
+      "CSS": 26253,
+      "HTML": 23521
+    },
+    "holeshot": {
+      "JavaScript": 247010,
+      "CSS": 37951,
+      "HTML": 22301
+    },
+    "zuri": {
+      "TypeScript": 410114,
+      "HTML": 68167,
+      "CSS": 25738,
+      "Python": 17536,
+      "Svelte": 5077,
+      "JavaScript": 3630
+    },
+    "compile-studio": {
+      "Python": 17711,
+      "HTML": 13363,
+      "JavaScript": 8867,
+      "Shell": 7112
+    },
+    "ProjectXcel": {
+      "HTML": 15912,
+      "CSS": 8165,
+      "JavaScript": 3962
+    },
+    "ai-landing-page": {
+      "HTML": 10566,
+      "CSS": 6946
+    }
+  },
+  "private": {
+    "portfolio": {
+      "JavaScript": 3930,
+      "TypeScript": 428756,
+      "HTML": 0,
+      "CSS": 6957,
+      "Python": 0,
+      "Shell": 0,
+      "Svelte": 0
+    }
+  },
+  "totals": {
+    "JavaScript": 1565695,
+    "TypeScript": 838870,
+    "HTML": 542137,
+    "CSS": 153770,
+    "Python": 37321,
+    "Shell": 7112,
+    "Svelte": 5077
+  }
+}

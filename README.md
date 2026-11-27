@@ -74,6 +74,10 @@ Type any name, get a unique 3D avatar: same name, same face, generated entirely 
 </p>
 
 <p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="Languages by code size across 10 projects in 2026: JavaScript 49.7%, TypeScript 26.6%, HTML 17.2%, CSS 4.9%, Python 1.2%, other (Shell, Svelte) 0.4%." width="100%"></picture>
+</p>
+
+<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg"><img src="assets/toolbox-light.svg" alt="Toolbox: Figma, Next.js, TypeScript, React, WebGL, Sanity, Vercel, Claude Code." width="100%"></picture>
 </p>
 

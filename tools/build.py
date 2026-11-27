@@ -207,6 +207,71 @@ def process(tn):
         g += "</g>"; body += g
     return svg(w, h, body, "How I work: 01 Discover, 02 Define, 03 Design, 04 Deliver. " + " ".join("%s %s." % (a[1], a[2]) for a in STEPS), CSS_RISE)
 
+
+# ---------------------------------------------------------------- Languages
+import json
+LANG_ICONS = {"JavaScript": "javascript", "TypeScript": "typescript", "HTML": "html5", "CSS": "css3", "Python": "python"}
+LANG_COL = {
+    "dark": ["#33adff", "#1f78b8", "#9fb3c8", "#5d6b7a", "#d9e2ec", "#444c55"],
+    "light": ["#0099ff", "#0b5c99", "#93a3b3", "#5f6c79", "#b4bfca", "#cfd5db"],
+}
+def lang_data():
+    d = json.load(open(os.path.join(HERE, "languages.json"), encoding="utf-8"))
+    tot = d["totals"]; allb = sum(tot.values())
+    main = [(k, v) for k, v in tot.items() if k in LANG_ICONS]
+    other = [(k, v) for k, v in tot.items() if k not in LANG_ICONS]
+    rows = [(k, v, None) for k, v in main]
+    rows.append(("Other", sum(v for _, v in other), ", ".join(k for k, _ in other)))
+    return rows, allb, len(d["public"]) + len(d["private"])
+
+def languages(tn):
+    t = THEMES[tn]; w = 1280
+    rows, allb, nproj = lang_data()
+    cols = LANG_COL[tn]
+    pcts = [100.0 * v / allb for _, v, _ in rows]
+    h = 582
+    body = card_bg(t, w, h, glow=False)
+    p, _ = tpath("pj600", "LANGUAGES", 14, 80, 74, t["soft"], track=0.2)
+    body += '<circle cx="66" cy="69.5" r="3" fill="%s"/>' % t["accent"] + p
+    segs = [("What I build in.", "ink"), ("Mostly JavaScript and TypeScript, for the web.", "soft")]
+    for i, ln in enumerate(layout(segs, "pj600", 38, 820, -0.02)):
+        for wd, col, x in ln:
+            q, _ = tpath("pj600", wd, 38, 80 + x, 130 + i * 48, t["ink"] if col == "ink" else t["soft"], track=-0.02)
+            body += q
+    # stacked bar
+    bx, by, bw, bh, gap = 80, 232, 1120, 22, 3
+    usable = bw - gap * (len(rows) - 1)
+    body += '<defs><clipPath id="bar"><rect x="%d" y="%d" width="%d" height="%d" rx="%d"/></clipPath></defs><g clip-path="url(#bar)">' % (bx, by, bw, bh, 8)
+    widths = [max(pc / 100.0 * usable, 5) for pc in pcts]
+    scale = usable / sum(widths); widths = [x * scale for x in widths]
+    x = bx
+    for i, wd in enumerate(widths):
+        body += '<rect class="g" style="animation-delay:%.2fs" x="%s" y="%d" width="%s" height="%d" fill="%s"/>' % (0.1 + i * 0.12, f2(x), by, f2(wd), bh, cols[i])
+        x += wd + gap
+    body += "</g>"
+    # legend: two columns of three
+    colw = 540; mx = max(pcts)
+    for i, (name, val, sub) in enumerate(rows):
+        cx = 80 + (i // 3) * (colw + 40); cy = 322 + (i % 3) * 66
+        g = '<g class="r" style="animation-delay:%.2fs">' % (0.2 + i * 0.08)
+        if name in LANG_ICONS:
+            d = re.search(r' d="([^"]+)"', open(W + LANG_ICONS[name] + ".svg").read()).group(1)
+            g += '<path transform="translate(%s %s) scale(.9167)" fill="%s" d="%s"/>' % (cx, cy - 18, cols[i], d)
+        else:
+            for k in range(3):
+                g += '<circle cx="%s" cy="%s" r="2.4" fill="%s"/>' % (cx + 4 + k * 7, cy - 7, cols[i])
+        q, nw = tpath("pj600", name, 20, cx + 36, cy, t["ink"]); g += q
+        if sub:
+            q, _ = tpath("pj500", sub, 15, cx + 36 + nw + 12, cy, t["soft"]); g += q
+        q, _ = tpath("pj600", "%.1f%%" % pcts[i], 20, cx + colw, cy, t["ink"] if i == 0 else t["soft"], anchor="end"); g += q
+        g += '<rect x="%d" y="%d" width="%d" height="4" rx="2" fill="%s"/>' % (cx, cy + 16, colw, t["line"])
+        g += '<rect class="g" style="animation-delay:%.2fs" x="%d" y="%d" width="%s" height="4" rx="2" fill="%s"/>' % (0.3 + i * 0.1, cx, cy + 16, f2(max(colw * pcts[i] / mx, 4)), cols[i])
+        body += g + "</g>"
+    q, _ = tpath("pj500", "By code size across %d projects in 2026, including my private portfolio." % nproj, 15, 80, h - 52, t["soft"]); body += q
+    css = CSS_RISE + ".g{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) backwards}@keyframes grow{from{transform:scaleX(0)}}"
+    title = "Languages by code size across %d projects in 2026: " % nproj + ", ".join("%s %.1f%%" % (r[0], p) for r, p in zip(rows, pcts))
+    return svg(w, h, body, title, css)
+
 # ---------------------------------------------------------------- Toolbox
 TOOLS = [("figma", "Figma"), ("nextdotjs", "Next.js"), ("typescript", "TypeScript"), ("react", "React"),
          ("webgl", "WebGL"), ("sanity", "Sanity"), ("vercel", "Vercel"), ("claude", "Claude Code")]
@@ -269,6 +334,7 @@ if __name__ == "__main__":
         write("projects-%s.svg" % tn, s)
         write("process-%s.svg" % tn, process(tn))
         write("toolbox-%s.svg" % tn, toolbox(tn))
+        write("languages-%s.svg" % tn, languages(tn))
         for key, label, kind in (("portfolio", "Portfolio", "link"), ("linkedin", "LinkedIn", "link"), ("talk", "Let\u2019s talk", "talk")):
             s, w, h = pill(tn, label, kind); write("pill-%s-%s.svg" % (key, tn), s)
     for n in ("reveal", "skills", "fonts", "ragebait", "holeshot", "zuri"):
